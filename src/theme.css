@@ -145,3 +145,24 @@ input[type=checkbox]{accent-color:var(--purple)}
 @media(max-width:800px){.hero{padding-top:26px;padding-bottom:30px;gap:25px}.hero-photo>img{height:255px}.coursera-brand img{width:155px}.hero-copy>p{font-size:13px}.form-panel .experience-question>legend{font-size:18px}}
 @media(max-width:540px){.hero{grid-template-columns:1fr;gap:26px;padding-top:23px;padding-bottom:28px}.hero h1{margin-top:0}.hero-photo{width:100%;padding-bottom:0}.hero-photo>img{height:210px;object-position:center 83%}.hero-photo:before{inset:8px -7px 18px 8px}.coursera-brand{margin-bottom:8px}.coursera-brand img{width:150px}.form-panel .experience-question>legend{font-size:17px;line-height:1.4;margin-bottom:14px}}
 @media print{.hero-photo,.coursera-brand{display:none}}
+/* Guidance explains difficult combinations without asking scholars to overstate readiness. */
+.results-guidance{background:#fff;border:1px solid #d9c8ef;border-radius:10px;padding:25px;margin:0 0 25px;box-shadow:0 6px 20px #6d28d905}
+.guidance-heading{display:flex;gap:14px;align-items:flex-start}
+.guidance-icon{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:11px;background:var(--purple-soft);color:var(--purple)}
+.guidance-heading .eyebrow{font-size:8px;margin:1px 0 9px}
+.guidance-heading h2{font-size:21px;line-height:1.35;font-weight:600;letter-spacing:-.4px;color:var(--purple-dark);margin:0 0 9px}
+.guidance-heading p{font-size:12px;color:var(--muted);line-height:1.8;margin:0;max-width:880px}
+.guidance-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;padding:20px 0 0;margin:18px 0 0;list-style:none;border-top:1px solid var(--border)}
+.guidance-steps li{display:flex;align-items:flex-start;gap:10px}
+.guidance-number{display:grid;place-items:center;width:22px;height:22px;flex-shrink:0;border-radius:50%;background:var(--pink-soft);color:var(--pink-dark);font-size:10px;margin-top:1px}
+.guidance-steps h3{font-size:12px;line-height:1.5;margin:0 0 7px;font-weight:600;color:var(--ink)}
+.guidance-steps p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.guidance-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}
+.guidance-actions button{font-size:11px;padding:11px 14px;gap:8px}
+.guidance-note{font-size:10px;line-height:1.8;color:var(--muted);margin:14px 0 0}
+.match-reason.has-cautions{display:block;overflow:visible;-webkit-line-clamp:unset}
+.course-caution{display:block;color:#805d2b;font-size:10px;line-height:1.75}
+.course-caution+.course-caution{margin-top:7px}
+.time-warning{display:block;color:#805d2b;font-size:10px;line-height:1.6;margin:-5px 0 12px}
+@media(max-width:800px){.guidance-steps{grid-template-columns:1fr;gap:17px}.guidance-heading h2{font-size:20px}.results-guidance{padding:22px}.guidance-actions button{font-size:10px}}
+@media(max-width:540px){.results-guidance{padding:19px 16px}.guidance-heading{gap:10px}.guidance-icon{width:32px;height:32px;border-radius:9px}.guidance-icon svg{width:18px}.guidance-heading h2{font-size:18px;letter-spacing:-.25px}.guidance-heading p{font-size:11px}.guidance-heading .eyebrow{font-size:7px;letter-spacing:1.2px}.guidance-steps{padding-top:17px;margin-top:17px}.guidance-actions{gap:8px}.guidance-actions button{flex-grow:1;min-height:42px;padding:10px 12px}.guidance-note{font-size:9px}.time-warning{font-size:9px}}

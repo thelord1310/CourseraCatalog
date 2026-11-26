@@ -52,3 +52,17 @@ test('download plan creates a CSV and announces success',()=>{
 test('changing interest asks for knowledge in the new domain again',()=>{
  render(<App/>);finishBeginner();click(/Edit answers/);click(/^Web Development/);continueStep();continueStep();assert.match(screen.getByRole('alert').textContent,/subject knowledge/);assert.equal(screen.getByRole('button',{name:/new to this/}).getAttribute('aria-pressed'),'false');
 });
+
+test('a short window and low weekly hours shows exact time guidance, with a working longer-window action',()=>{
+ render(<App/>);click(/^Web Development/);continueStep();click(/new to this/);click(/No, not yet/);continueStep();click(/Cohort 3.*Second year/);click(/Find my starting point/);continueStep();click(/3 hours/);click(/Within a month/);click(/See my recommendations/);
+ const panel=screen.getByRole('region',{name:'Keep your starting level. Give yourself more time.'});assert.match(panel.textContent,/76 weeks/);assert.match(panel.textContent,/do not need to select a higher course level/);assert.equal(within(panel).queryByRole('button',{name:/Consider .*hours/}),null);
+ click(/Use a flexible finish date/);assert.ok(screen.getByText('Flexible finish date'));assert.equal(screen.queryByRole('region',{name:'Keep your starting level. Give yourself more time.'}),null);assert.match(screen.getAllByRole('row')[1].textContent,/Responsive Website Project/);
+});
+
+test('a feasible weekly-hours adjustment changes only the time commitment and recalculates results',()=>{
+ render(<App/>);selectFinance();click(/new to this/);click(/No, not yet/);continueStep();click(/Cohort 3.*Second year/);click(/Find my starting point/);continueStep();click(/3 hours/);click(/Within a month/);click(/See my recommendations/);click(/Consider 5 hours\/week/);assert.ok(screen.getByText('5 hours / week'));assert.ok(screen.getByText('Finish within 4 weeks'));const first=screen.getAllByRole('row')[1];assert.match(first.textContent,/Introduction to Financial Accounting/);assert.doesNotMatch(first.textContent,/Beyond your/);
+});
+
+test('preparation and time guidance opens the relevant step and never upgrades experience automatically',()=>{
+ render(<App/>);click(/^Civil Engineering/);continueStep();click(/new to this/);click(/No, not yet/);continueStep();click(/Cohort 2.*Third year/);click(/Build something I can show/);continueStep();click(/3 hours/);click(/Within a month/);click(/See my recommendations/);assert.ok(screen.getByRole('region',{name:'Build your foundations, then allow more time.'}));assert.match(screen.getAllByRole('row')[1].textContent,/Build up to this/);assert.match(screen.getAllByRole('row')[1].textContent,/beyond your 4-week preference/);click(/Review my experience/);assert.equal(screen.getByRole('button',{name:/new to this/}).getAttribute('aria-pressed'),'true');assert.equal(screen.getByRole('button',{name:/No, not yet/}).getAttribute('aria-pressed'),'true');
+});

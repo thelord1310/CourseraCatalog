@@ -73,3 +73,7 @@ npm run preview
 Engine tests check catalog integrity, cohort treatment, project-domain effects, time constraints, completed-course exclusion, civil beginner limitations, CSV output, and 11,520 valid matching profiles. DOM tests exercise questionnaire validation, conditional project-domain selection, recommendations, edit flow, catalog search/filtering, course dialogs, CSV downloads, and local shortlists. Automated DOM checks do not replace visual browser QA.
 
 Image and logo provenance: [ASSET_SOURCES.md](ASSET_SOURCES.md).
+
+## Scholar guidance for difficult combinations
+
+The [guidance catalog](GUIDANCE_CASES.md) documents how the tool responds when readiness, goals, deadlines, project history, or completed courses conflict. Guidance offers specific next steps and optional time adjustments without upgrading self-reported experience or silently changing answers.

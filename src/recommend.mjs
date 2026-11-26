@@ -22,7 +22,7 @@ export function recommend(courses, a) {
     const components = {interest:30,readiness:0,goal:0,time:0,stage:0};
     components.readiness = level === target ? 30 : level < target ? 23 : level === target+1 ? 10 : 0;
     if (!needsPreparation) reasons.push(level === 0 ? 'A foundation course that fits your current subject knowledge.' : `Its ${c.level} level fits the subject knowledge and project experience you reported.`);
-    else cautions.push(`Suggested preparation: strengthen ${target === 0 ? 'the foundations' : 'intermediate skills'} before attempting this ${c.level} course. This is our guidance, not a verified provider prerequisite.`);
+    else cautions.push(`Start with ${target === 0 ? 'a foundation course or introductory practice' : 'intermediate practice in this subject'} before this ${c.level} course. Check the course requirements on Coursera before enrolling.`);
     if (a.goal === 'explore') {
       components.goal = (level === 0 ? 10 : 3) + (c.hours <= 40 ? 6 : 1) + (!c.capstone ? 4 : 1);
       if (level === 0) reasons.push('Helps you explore the field before moving into deeper study.');
